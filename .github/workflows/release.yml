@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  images:
+    name: Publish container images
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project:
+          - src/Gateway/Storefront.Gateway
+          - src/Services/Catalog/Catalog.Api
+          - src/Services/Basket/Basket.Api
+          - src/Services/Ordering/Ordering.Api
+          - src/Services/Inventory/Inventory.Api
+          - src/Services/Payment/Payment.Api
+          - src/Services/Notification/Notification.Api
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute image name
+        id: image
+        run: |
+          name=$(basename "${{ matrix.project }}" | tr '[:upper:]' '[:lower:]' | tr '.' '-')
+          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          echo "repository=$owner/storefront-$name" >> "$GITHUB_OUTPUT"
+
+      # SDK container publishing: no Dockerfiles, non-root chiseled base images (see Directory.Build.props).
+      - name: Build and push image
+        run: >
+          dotnet publish ${{ matrix.project }} -c Release -t:PublishContainer
+          -p:ContainerRepository=${{ steps.image.outputs.repository }}
+          -p:ContainerImageTags='"${{ github.ref_name }};latest"'
+
+      - name: Scan image
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ghcr.io/${{ steps.image.outputs.repository }}:${{ github.ref_name }}
+          severity: CRITICAL,HIGH
+          exit-code: '1'
