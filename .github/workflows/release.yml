@@ -50,7 +50,7 @@ jobs:
           -p:ContainerImageTags='"${{ github.ref_name }};latest"'
 
       - name: Scan image
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ghcr.io/${{ steps.image.outputs.repository }}:${{ github.ref_name }}
           severity: CRITICAL,HIGH
