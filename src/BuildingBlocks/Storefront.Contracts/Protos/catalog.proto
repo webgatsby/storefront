@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+option csharp_namespace = "Storefront.Contracts.Grpc.Catalog";
+
+package storefront.catalog.v1;
+
+// Read-only pricing API used by services that must not trust client-supplied prices.
+service ProductPricing {
+  rpc GetProducts (GetProductsRequest) returns (GetProductsResponse);
+}
+
+message GetProductsRequest {
+  repeated string product_ids = 1;
+}
+
+message GetProductsResponse {
+  repeated ProductSnapshot products = 1;
+}
+
+message ProductSnapshot {
+  string id = 1;
+  string name = 2;
+  DecimalValue price = 3;
+  string currency = 4;
+  bool is_available = 5;
+}
+
+// Decimal without floating point loss: value = units + nanos / 1e9.
+message DecimalValue {
+  int64 units = 1;
+  sfixed32 nanos = 2;
+}
