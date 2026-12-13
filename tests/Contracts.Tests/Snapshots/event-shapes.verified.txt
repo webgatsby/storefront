@@ -1,0 +1,82 @@
+Storefront.Contracts.Events.BasketCheckedOut
+  CheckoutId: Guid
+  BuyerId: Guid
+  BuyerEmail: String
+  ShippingAddress: ShippingAddress
+  Lines: IReadOnlyList<CheckoutLine>
+  OccurredAt: DateTimeOffset
+Storefront.Contracts.Events.CheckoutLine
+  ProductId: Guid
+  ProductName: String
+  UnitPrice: Decimal
+  Currency: String
+  Quantity: Int32
+Storefront.Contracts.Events.OrderCancelled
+  OrderId: Guid
+  Reason: String
+  OccurredAt: DateTimeOffset
+Storefront.Contracts.Events.OrderItem
+  ProductId: Guid
+  Quantity: Int32
+Storefront.Contracts.Events.OrderPaid
+  OrderId: Guid
+  OccurredAt: DateTimeOffset
+Storefront.Contracts.Events.OrderStatusChanged
+  OrderId: Guid
+  BuyerId: Guid
+  BuyerEmail: String
+  Status: String
+  Total: Decimal
+  Currency: String
+  Reason: String
+  OccurredAt: DateTimeOffset
+Storefront.Contracts.Events.OrderSubmitted
+  OrderId: Guid
+  Items: IReadOnlyList<OrderItem>
+  OccurredAt: DateTimeOffset
+Storefront.Contracts.Events.PaymentFailed
+  OrderId: Guid
+  Reason: String
+  OccurredAt: DateTimeOffset
+Storefront.Contracts.Events.PaymentRefunded
+  OrderId: Guid
+  PaymentId: Guid
+  OccurredAt: DateTimeOffset
+Storefront.Contracts.Events.PaymentRequested
+  OrderId: Guid
+  BuyerId: Guid
+  Amount: Decimal
+  Currency: String
+  OccurredAt: DateTimeOffset
+Storefront.Contracts.Events.PaymentSucceeded
+  OrderId: Guid
+  PaymentId: Guid
+  Amount: Decimal
+  Currency: String
+  OccurredAt: DateTimeOffset
+Storefront.Contracts.Events.ProductCreated
+  ProductId: Guid
+  Name: String
+  OccurredAt: DateTimeOffset
+Storefront.Contracts.Events.RefundRequested
+  OrderId: Guid
+  PaymentId: Guid
+  Reason: String
+  OccurredAt: DateTimeOffset
+Storefront.Contracts.Events.ShippingAddress
+  Recipient: String
+  Street: String
+  City: String
+  PostalCode: String
+  Country: String
+Storefront.Contracts.Events.StockReservationExpired
+  OrderId: Guid
+  OccurredAt: DateTimeOffset
+Storefront.Contracts.Events.StockReservationFailed
+  OrderId: Guid
+  Reason: String
+  OccurredAt: DateTimeOffset
+Storefront.Contracts.Events.StockReserved
+  OrderId: Guid
+  ExpiresAt: DateTimeOffset
+  OccurredAt: DateTimeOffset

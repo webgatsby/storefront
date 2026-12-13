@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Services\Ordering\Ordering.Api\Ordering.Api.csproj" />
+    <ProjectReference Include="..\Storefront.Testing\Storefront.Testing.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="NetArchTest.Rules" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Gateway\Storefront.Gateway\Storefront.Gateway.csproj" />
+    <ProjectReference Include="..\..\src\Services\Basket\Basket.Api\Basket.Api.csproj" />
+    <ProjectReference Include="..\..\src\Services\Catalog\Catalog.Api\Catalog.Api.csproj" />
+    <ProjectReference Include="..\..\src\Services\Inventory\Inventory.Api\Inventory.Api.csproj" />
+    <ProjectReference Include="..\..\src\Services\Notification\Notification.Api\Notification.Api.csproj" />
+    <ProjectReference Include="..\..\src\Services\Ordering\Ordering.Api\Ordering.Api.csproj" />
+    <ProjectReference Include="..\..\src\Services\Payment\Payment.Api\Payment.Api.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\BuildingBlocks\Storefront.Contracts\Storefront.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Storefront.Messaging\Storefront.Messaging.csproj" />
+  </ItemGroup>
+
+</Project>

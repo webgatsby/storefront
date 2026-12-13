@@ -1,0 +1,14 @@
+BasketCheckedOut -> storefront.basket-checked-out
+OrderCancelled -> storefront.order-cancelled
+OrderPaid -> storefront.order-paid
+OrderStatusChanged -> storefront.order-status-changed
+OrderSubmitted -> storefront.order-submitted
+PaymentFailed -> storefront.payment-failed
+PaymentRefunded -> storefront.payment-refunded
+PaymentRequested -> storefront.payment-requested
+PaymentSucceeded -> storefront.payment-succeeded
+ProductCreated -> storefront.product-created
+RefundRequested -> storefront.refund-requested
+StockReservationExpired -> storefront.stock-reservation-expired
+StockReservationFailed -> storefront.stock-reservation-failed
+StockReserved -> storefront.stock-reserved
