@@ -1,0 +1,55 @@
+# Requests for the JetBrains / VS Code REST client. Start the system with `aspire run` first.
+@gateway = http://localhost:5100
+@keycloak = https://localhost:8080
+
+### Token for a customer (users: alice/alice, bob/bob; admin: manager/manager)
+# @name login
+POST {{keycloak}}/realms/storefront/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=storefront-public&username=alice&password=alice
+
+###
+@token = {{login.response.body.access_token}}
+
+### Browse: full-text search, filters, keyset pagination
+# @name products
+GET {{gateway}}/api/catalog/products?search=keyboard&limit=5
+
+###
+@productId = {{products.response.body.items[0].id}}
+
+### Add to basket (quantity 0 removes the line)
+PUT {{gateway}}/api/basket/items/{{productId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "quantity": 1 }
+
+### Basket priced with current catalog prices
+GET {{gateway}}/api/basket/
+Authorization: Bearer {{token}}
+
+### Checkout. Repeat with the same Idempotency-Key: same order id, no second order.
+# @name checkout
+POST {{gateway}}/api/basket/checkout
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: 7d0c3f0e-demo-1
+
+{ "recipient": "Alice", "street": "1 Main St", "city": "Springfield", "postalCode": "12345", "country": "US" }
+
+### Order status moves Submitted -> StockReserved -> Paid within a second or two
+GET {{gateway}}/api/orders/{{checkout.response.body.orderId}}
+Authorization: Bearer {{token}}
+
+### My orders, newest first
+GET {{gateway}}/api/orders?limit=10
+Authorization: Bearer {{token}}
+
+### Cancel (allowed until shipped; a paid order is refunded and restocked)
+POST {{gateway}}/api/orders/{{checkout.response.body.orderId}}/cancel
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "reason": "Changed my mind" }
