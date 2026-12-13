@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>Inventory.Api</RootNamespace>
+    <ContainerRepository>storefront/inventory-api</ContainerRepository>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="All" />
+    <PackageReference Include="WolverineFx.EntityFrameworkCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Storefront.Contracts\Storefront.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Storefront.Messaging\Storefront.Messaging.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Storefront.ServiceDefaults\Storefront.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>
