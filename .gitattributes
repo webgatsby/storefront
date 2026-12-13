@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.verified.txt text eol=lf
+*.verified.json text eol=lf
+*.png binary

@@ -1,0 +1,14 @@
+bin/
+obj/
+artifacts/
+TestResults/
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.received.*
+coverage*/
+.DS_Store
+appsettings.*.local.json
