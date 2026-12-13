@@ -5,4 +5,8 @@
     <ProjectReference Include="..\..\src\BuildingBlocks\Storefront.Messaging\Storefront.Messaging.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="Snapshots\*.verified.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
