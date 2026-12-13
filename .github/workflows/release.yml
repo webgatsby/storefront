@@ -23,7 +23,7 @@ jobs:
           - src/Services/Payment/Payment.Api
           - src/Services/Notification/Notification.Api
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-dotnet@v6
         with:
