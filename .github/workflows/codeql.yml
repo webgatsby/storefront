@@ -23,11 +23,11 @@ jobs:
 
       - run: dotnet tool install --global Aspire.Cli --version 17.0.1
 
-      - uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v4
         with:
           languages: csharp
           build-mode: manual
 
       - run: dotnet build Storefront.slnx --configuration Release
 
-      - uses: github/codeql-action/analyze@v3
+      - uses: github/codeql-action/analyze@v4
