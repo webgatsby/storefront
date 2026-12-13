@@ -4,6 +4,18 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # The solution targets .NET 10 (LTS): runtime-bound packages stay on their 10.x line.
+    ignore:
+      - dependency-name: 'Microsoft.AspNetCore.*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'Microsoft.EntityFrameworkCore*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'Microsoft.Extensions.*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'Microsoft.Bcl.*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'Npgsql*'
+        update-types: ['version-update:semver-major']
     groups:
       aspire:
         patterns: ['Aspire.*', 'CommunityToolkit.Aspire.*']

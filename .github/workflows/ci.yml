@@ -68,8 +68,10 @@ jobs:
       - name: Install Aspire CLI
         run: dotnet tool install --global Aspire.Cli --version 17.0.1
 
-      - name: Trust development certificate
-        run: dotnet dev-certs https --trust
+      # Keycloak and the services use the ASP.NET Core development certificate. Full trust is not
+      # possible on Linux runners, so the certificate is only created; the tests accept it explicitly.
+      - name: Create development certificate
+        run: dotnet dev-certs https
 
       - name: Run end-to-end tests
         run: dotnet test --project tests/Storefront.EndToEnd.Tests --configuration Release
