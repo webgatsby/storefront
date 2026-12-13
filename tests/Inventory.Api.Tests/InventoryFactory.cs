@@ -21,5 +21,9 @@ public sealed class InventoryFactory(PostgresFixture postgres) : ServiceFactory<
     {
         services.RemoveAll<TimeProvider>();
         services.AddSingleton<TimeProvider>(Clock);
+
+        // Tests drive expiry explicitly; the background sweep would race them whenever the clock moves.
+        var worker = services.Single(d => d.ImplementationType == typeof(Domain.ReservationExpiryWorker));
+        services.Remove(worker);
     }
 }
