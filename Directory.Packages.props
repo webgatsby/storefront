@@ -49,11 +49,11 @@
   </ItemGroup>
 
   <ItemGroup Label="Messaging, data, RPC">
-    <PackageVersion Include="WolverineFx" Version="7.0.2" />
-    <PackageVersion Include="WolverineFx.RabbitMQ" Version="7.0.2" />
-    <PackageVersion Include="WolverineFx.RuntimeCompilation" Version="7.0.2" />
-    <PackageVersion Include="WolverineFx.EntityFrameworkCore" Version="7.0.2" />
-    <PackageVersion Include="WolverineFx.Postgresql" Version="7.0.2" />
+    <PackageVersion Include="WolverineFx" Version="7.1.0" />
+    <PackageVersion Include="WolverineFx.RabbitMQ" Version="7.1.0" />
+    <PackageVersion Include="WolverineFx.RuntimeCompilation" Version="7.1.0" />
+    <PackageVersion Include="WolverineFx.EntityFrameworkCore" Version="7.1.0" />
+    <PackageVersion Include="WolverineFx.Postgresql" Version="7.1.0" />
     <PackageVersion Include="Dapper" Version="2.1.100" />
     <PackageVersion Include="FluentValidation" Version="12.2.0" />
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
